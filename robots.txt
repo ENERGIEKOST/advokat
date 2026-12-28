@@ -1,8 +1,0 @@
-# robots.txt — Адвокатский кабинет Шевченко Ольги Станиславовны
-# https://advokatolga.ru
-
-User-agent: *
-Allow: /
-Disallow: /404.html
-
-Sitemap: https://advokatolga.ru/sitemap.xml
