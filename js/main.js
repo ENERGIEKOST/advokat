@@ -626,6 +626,23 @@
         observer.observe(el);
       }
     });
+
+    /* Страховка: наблюдатель сужает зону отслеживания снизу на 8% экрана
+       (rootMargin «0px 0px -8% 0px»), поэтому нижняя строка подвала
+       (копирайт и подпись о разработке), которая покоится в последних
+       ~50px документа, никогда не пересекается с этой зоной и остаётся
+       скрытой. Когда страница прокручена до конца, показываем всё,
+       что ещё не проявилось. */
+    var revealRemaining = function () {
+      var doc = document.documentElement;
+      if (window.innerHeight + window.scrollY < doc.scrollHeight - 4) return;
+      items.forEach(function (el) {
+        if (el.classList.contains('reveal')) show(el);
+      });
+      window.removeEventListener('scroll', revealRemaining);
+    };
+    window.addEventListener('scroll', revealRemaining, { passive: true });
+    revealRemaining();
   })();
 
     /* ---------- Cookie ---------- */
